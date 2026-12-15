@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Mạnh Minh | Giới thiệu bản thân</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        brand: {
+                            blue: '#2563eb',
+                            lightBlue: '#3b82f6',
+                            amber: '#f59e0b',
+                            amberDark: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hiệu ứng chuyển trang mượt mà */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen">
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG (TOPBAR) ==================== -->
+    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo & Tên thương hiệu cá nhân -->
+                <button onclick="navigateTo('home')" class="flex items-center space-x-3 group text-left focus:outline-none">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-blue-500 to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-lg md:text-xl shadow-md group-hover:scale-105 transition-transform duration-200">
+                        MM
+                    </div>
+                    <div>
+                        <span class="block text-white font-display font-bold text-base md:text-lg tracking-tight group-hover:text-blue-400 transition-colors">
+                            Mạnh Minh
+                        </span>
+                        <span class="block text-slate-400 text-xs font-medium">
+                            Personal Portfolio
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Menu điều hướng trên Desktop -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Điều hướng chính">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-white bg-blue-600 shadow-sm">
+                        <i class="fa-solid fa-user mr-1.5 text-xs"></i>Giới thiệu
+                    </button>
+                    <button onclick="navigateTo('school')" data-nav="school" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-school mr-1.5 text-xs"></i>Trường THPT
+                    </button>
+                    <button onclick="navigateTo('hobbies')" data-nav="hobbies" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-headphones mr-1.5 text-xs"></i>Sở thích
+                    </button>
+                    <button onclick="navigateTo('sports')" data-nav="sports" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-futbol mr-1.5 text-xs"></i>Thể thao
+                    </button>
+                    <button onclick="navigateTo('hometown')" data-nav="hometown" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-location-dot mr-1.5 text-xs"></i>Quê hương
+                    </button>
+                </nav>
+
+                <!-- Nút mở menu trên Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none transition-colors" aria-label="Mở thực đơn">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu thả xuống trên Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-2 pb-4 space-y-1.5 shadow-xl">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-white bg-blue-600 flex items-center">
+                <i class="fa-solid fa-user w-6"></i> Giới thiệu bản thân
+            </button>
+            <button onclick="navigateTo('school'); toggleMobileMenu()" data-nav="school" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center">
+                <i class="fa-solid fa-school w-6"></i> Trường THPT Đồng Hòa
+            </button>
+            <button onclick="navigateTo('hobbies'); toggleMobileMenu()" data-nav="hobbies" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center">
+                <i class="fa-solid fa-headphones w-6"></i> Sở thích cá nhân
+            </button>
+            <button onclick="navigateTo('sports'); toggleMobileMenu()" data-nav="sports" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center">
+                <i class="fa-solid fa-futbol w-6"></i> Đam mê thể thao
+            </button>
+            <button onclick="navigateTo('hometown'); toggleMobileMenu()" data-nav="hometown" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center">
+                <i class="fa-solid fa-location-dot w-6"></i> Quê hương Kiến An
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH (5 TRANG) ==================== -->
+    <main class="flex-grow">
+
+        <!-- ================================================================
+             TRANG 1: GIỚI THIỆU BẢN THÂN (HOME)
+        ================================================================ -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white overflow-hidden">
+                <!-- Họa tiết nền trang trí -->
+                <div class="absolute inset-0 opacity-15 pointer-events-none">
+                    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-500 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-amber-500 blur-3xl"></div>
+                </div>
+
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <!-- Cột trái: Lời chào & Thông điệp -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-medium">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 mr-2 animate-pulse"></span>
+                                Chào mừng đến với không gian trực tuyến của tôi
+                            </div>
+                            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                                Xin chào, mình là <br class="hidden sm:inline">
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-amber-400">
+                                    Nguyễn Mạnh Minh
+                                </span>
+                            </h1>
+                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                Sinh viên năm 3 chuyên ngành Công nghệ thông tin tại Trường Đại học Hải Phòng. Mình đam mê lập trình web, yêu thích khám phá công nghệ mới, tận hưởng âm nhạc, điện ảnh và những trận cầu sôi động trên sân cỏ.
+                            </p>
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+                                <button onclick="document.getElementById('explore-grid').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all duration-200 flex items-center">
+                                    Khám phá hành trình <i class="fa-solid fa-arrow-down ml-2"></i>
+                                </button>
+                                <button onclick="navigateTo('school')" class="px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm transition-all duration-200">
+                                    Kỷ niệm THPT Đồng Hòa
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cột phải: Thẻ Hồ Sơ Nhanh (Quick Profile Card) -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-slate-800/70 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 sm:p-7 shadow-2xl">
+                                <div class="flex items-center space-x-4 pb-5 border-b border-slate-700/80">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-2xl shadow-lg shrink-0">
+                                        MM
+                                    </div>
+                                    <div>
+                                        <h2 class="text-lg sm:text-xl font-bold text-white">Nguyễn Mạnh Minh</h2>
+                                        <p class="text-blue-400 text-sm font-medium">Sinh viên Công nghệ thông tin</p>
+                                    </div>
+                                </div>
+
+                                <ul class="mt-5 space-y-3.5 text-sm">
+                                    <li class="flex items-center justify-between py-1">
+                                        <span class="text-slate-400 flex items-center"><i class="fa-solid fa-cake-candles w-6 text-amber-400"></i> Ngày sinh</span>
+                                        <span class="font-semibold text-slate-100">01/11/2005</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-1">
+                                        <span class="text-slate-400 flex items-center"><i class="fa-solid fa-graduation-cap w-6 text-blue-400"></i> Đại học</span>
+                                        <span class="font-semibold text-slate-100 text-right">ĐH Hải Phòng (Năm 3)</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-1">
+                                        <span class="text-slate-400 flex items-center"><i class="fa-solid fa-school w-6 text-emerald-400"></i> Trường THPT</span>
+                                        <span class="font-semibold text-slate-100 text-right">THPT Đồng Hòa</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-1">
+                                        <span class="text-slate-400 flex items-center"><i class="fa-solid fa-map-pin w-6 text-rose-400"></i> Quê quán</span>
+                                        <span class="font-semibold text-slate-100 text-right">Kiến An, Hải Phòng</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-1">
+                                        <span class="text-slate-400 flex items-center"><i class="fa-solid fa-envelope w-6 text-sky-400"></i> Email</span>
+                                        <span class="font-semibold text-slate-100 text-right">manhminh0111@gmail.com</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần Giới thiệu chi tiết -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="md:w-1/3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Câu chuyện cá nhân</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-3">Đôi nét về bản thân mình</h2>
+                            <div class="w-14 h-1.5 bg-gradient-to-r from-blue-600 to-amber-500 rounded-full mt-4"></div>
+                        </div>
+                        <div class="md:w-2/3 space-y-4 text-slate-600 leading-relaxed text-base">
+                            <p>
+                                Mình sinh ngày <strong>01 tháng 11 năm 2005</strong>, lớn lên tại mảnh đất <strong>Kiến An, Hải Phòng</strong> yên bình và giàu truyền thống hiếu học. Sau 3 năm gắn bó đầy kỷ niệm dưới mái trường <strong>THPT Đồng Hòa</strong>, mình tiếp tục theo đuổi đam mê công nghệ tại <strong>Khoa Công nghệ thông tin – Trường Đại học Hải Phòng</strong>.
+                            </p>
+                            <p>
+                                Hiện tại, là một sinh viên năm 3, mình đang tập trung trau dồi kiến thức về phát triển phần mềm, thiết kế giao diện web hiện đại và tư duy giải quyết vấn đề. Bên cạnh những giờ học tập và viết mã, mình luôn giữ cho cuộc sống cân bằng bằng cách nghe nhạc, thưởng thức những bộ phim hay và ra sân đá bóng cùng bạn bè mỗi cuối tuần.
+                            </p>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                                    <div class="text-2xl font-extrabold text-blue-600">2005</div>
+                                    <div class="text-xs text-slate-500 font-medium mt-1">Năm sinh</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                                    <div class="text-2xl font-extrabold text-amber-500">Năm 3</div>
+                                    <div class="text-xs text-slate-500 font-medium mt-1">Sinh viên CNTT</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                                    <div class="text-2xl font-extrabold text-emerald-600">HP</div>
+                                    <div class="text-xs text-slate-500 font-medium mt-1">Kiến An, Hải Phòng</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                                    <div class="text-2xl font-extrabold text-indigo-600">100%</div>
+                                    <div class="text-xs text-slate-500 font-medium mt-1">Nhiệt huyết</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lưới khám phá 4 thẻ chuyên mục -->
+                <div id="explore-grid" class="mt-16">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Khám phá thêm</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-3">Các khía cạnh trong cuộc sống của mình</h2>
+                        <p class="text-slate-500 mt-2 text-sm sm:text-base">Nhấn vào từng mục bên dưới để tìm hiểu chi tiết về mái trường cấp 3, sở thích, môn thể thao yêu thích và quê hương của mình.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Thẻ 1: Trường THPT Đồng Hòa -->
+                        <div onclick="navigateTo('school')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden bg-slate-200">
+                                <img src="image/images.jpg" alt="Trường THPT Đồng Hòa" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=THPT+Dong+Hoa'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                    Học vấn
+                                </div>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">Trường THPT Đồng Hòa</h3>
+                                    <p class="text-slate-500 text-sm mt-2 line-clamp-3">
+                                        Nơi lưu giữ thanh xuân rực rỡ với thầy cô tận tâm và những người bạn đồng hành tại Kiến An, Hải Phòng.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-blue-600 text-sm font-semibold">
+                                    Xem chi tiết <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 2: Sở thích -->
+                        <div onclick="navigateTo('hobbies')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden bg-slate-200">
+                                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Sở thích âm nhạc và phim ảnh" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=So+Thich'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-3 left-3 bg-amber-500/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                    Giải trí
+                                </div>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">Sở thích cá nhân</h3>
+                                    <p class="text-slate-500 text-sm mt-2 line-clamp-3">
+                                        Thư giãn sau giờ học căng thẳng bằng những giai điệu âm nhạc sâu lắng và các bộ phim điện ảnh lôi cuốn.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-blue-600 text-sm font-semibold">
+                                    Xem chi tiết <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 3: Thể thao -->
+                        <div onclick="navigateTo('sports')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden bg-slate-200">
+                                <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80" alt="Bóng đá và thể thao" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=The+Thao'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-3 left-3 bg-emerald-600/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                    Năng động
+                                </div>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">Đam mê thể thao</h3>
+                                    <p class="text-slate-500 text-sm mt-2 line-clamp-3">
+                                        Bóng đá không chỉ rèn luyện thể lực bền bỉ mà còn mang lại tinh thần đồng đội và niềm vui bất tận.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-blue-600 text-sm font-semibold">
+                                    Xem chi tiết <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ 4: Quê hương -->
+                        <div onclick="navigateTo('hometown')" class="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all duration-300 flex flex-col">
+                            <div class="relative h-48 overflow-hidden bg-slate-200">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Quê hương Kiến An Hải Phòng" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Kien+An+Hai+Phong'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-3 left-3 bg-blue-600/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                    Cội nguồn
+                                </div>
+                            </div>
+                            <div class="p-5 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">Quê hương Kiến An</h3>
+                                    <p class="text-slate-500 text-sm mt-2 line-clamp-3">
+                                        Vẻ đẹp bình yên của Đồi Thiên Văn, Hồ Hạnh Phúc và nét văn hóa đặc trưng của vùng đất Kiến An, Hải Phòng.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center text-blue-600 text-sm font-semibold">
+                                    Xem chi tiết <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút chuyển trang tiếp theo -->
+                <div class="mt-14 flex justify-end">
+                    <button onclick="navigateTo('school')" class="group inline-flex items-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm shadow-md transition-all duration-200">
+                        Tiếp theo: Trường THPT Đồng Hòa
+                        <i class="fa-solid fa-arrow-right ml-2.5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 2: TRƯỜNG THPT ĐỒNG HÒA
+        ================================================================ -->
+        <section id="page-school" class="page-section">
+            <!-- Banner đầu trang -->
+            <div class="bg-slate-900 text-white py-14 md:py-20 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-20">
+                    <img src="image/images.jpg" alt="Trường học" class="w-full h-full object-cover">
+                </div>
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Niên khóa thanh xuân • Kiến An, Hải Phòng
+                    </span>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold">Trường THPT Đồng Hòa</h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl text-base sm:text-lg leading-relaxed">
+                        Ngôi trường cấp 3 thân yêu tọa lạc tại quận Kiến An, thành phố Hải Phòng – nơi chắp cánh ước mơ và đặt nền móng tri thức vững chắc cho hành trình đại học của mình.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Giới thiệu tổng quan về trường -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="lg:col-span-6">
+                        <img src="image/images.jpg" alt="Khuôn viên học tập" onerror="this.src='https://placehold.co/1000x650/1e293b/ffffff?text=Truong+THPT+Dong+Hoa'" class="w-full h-72 sm:h-80 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Mái trường giàu truyền thống tại Kiến An</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            <strong>Trường THPT Đồng Hòa</strong> (tọa lạc tại phường Đồng Hòa, quận Kiến An, Hải Phòng) là một trong những cơ sở giáo dục trung học phổ thông uy tín của địa phương. Với môi trường học tập thân thiện, kỷ cương và đầy nhiệt huyết, nhà trường luôn chú trọng phát triển toàn diện cả về tri thức lẫn đạo đức, kỹ năng sống cho học sinh.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Ba năm học dưới mái trường Đồng Hòa đã giúp mình rèn luyện tinh thần tự học, sự kiên trì và khám phá ra niềm yêu thích đặc biệt với môn Tin học – bước đệm quan trọng để mình tự tin bước vào giảng đường Khoa Công nghệ thông tin, Đại học Hải Phòng.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Giá trị nổi bật -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Thầy cô tận tâm</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Đội ngũ giáo viên giàu kinh nghiệm, luôn nhiệt tình giảng dạy, truyền lửa đam mê và định hướng nghề nghiệp tương lai cho từng thế hệ học trò.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Tình bạn gắn kết</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Những giờ ra chơi rộn rã tiếng cười, những buổi ôn thi cùng nhau và các hoạt động ngoại khóa sôi nổi đã tạo nên những tình bạn đẹp đẽ mãi không quên.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Khơi nguồn đam mê IT</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Từ những bài học lập trình cơ bản đầu tiên tại phòng máy của trường, niềm đam mê công nghệ trong mình đã được nuôi dưỡng và phát triển mạnh mẽ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Điều hướng cuối trang -->
+                <div class="pt-6 flex flex-wrap justify-between items-center gap-4">
+                    <button onclick="navigateTo('home')" class="inline-flex items-center px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Quay lại: Giới thiệu
+                    </button>
+                    <button onclick="navigateTo('hobbies')" class="group inline-flex items-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm shadow-md transition-all duration-200">
+                        Tiếp theo: Sở thích cá nhân
+                        <i class="fa-solid fa-arrow-right ml-2.5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 3: SỞ THÍCH (XEM PHIM & NGHE NHẠC)
+        ================================================================ -->
+        <section id="page-hobbies" class="page-section">
+            <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white py-14 md:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Góc thư giãn & Cân bằng cuộc sống
+                    </span>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold">Sở thích: Xem phim & Nghe nhạc</h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl text-base sm:text-lg leading-relaxed">
+                        Sau những giờ học tập và lập trình căng thẳng, điện ảnh và âm nhạc chính là hai người bạn đồng hành giúp mình tái tạo năng lượng và khơi nguồn sáng tạo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Mục 1: Nghe nhạc -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="lg:col-span-5">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Tai nghe âm nhạc" onerror="this.src='https://placehold.co/900x600/1e293b/ffffff?text=Nghe+Nhac'" class="w-full h-64 sm:h-72 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center text-amber-600 font-bold text-sm">
+                            <i class="fa-solid fa-music mr-2"></i> Âm nhạc mỗi ngày
+                        </div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Đắm chìm trong những giai điệu</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Âm nhạc luôn hiện diện trong mọi khoảnh khắc của mình – từ những bản nhạc Lofi, Instrumental nhẹ nhàng giúp tăng sự tập trung khi viết code, cho đến những ca khúc V-Pop, US-UK đầy cảm xúc vào những buổi chiều thư giãn.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Lofi Chill & Coding</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">V-Pop Ballad</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">US-UK Pop/Indie</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Nhạc không lời</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mục 2: Xem phim -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="lg:col-span-7 space-y-4 order-2 lg:order-1">
+                        <div class="inline-flex items-center text-blue-600 font-bold text-sm">
+                            <i class="fa-solid fa-film mr-2"></i> Thế giới điện ảnh
+                        </div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Khám phá những câu chuyện qua màn ảnh</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Mình rất thích dành thời gian cuối tuần để thưởng thức những bộ phim điện ảnh chất lượng. Mỗi bộ phim là một góc nhìn mới mẻ về cuộc sống, mở rộng trí tưởng tượng và mang lại nhiều bài học ý nghĩa.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+                                <h4 class="font-bold text-slate-900 text-sm">Khoa học viễn tưởng (Sci-Fi)</h4>
+                                <p class="text-xs text-slate-600 mt-1">Những ý tưởng đột phá về công nghệ, vũ trụ và tương lai nhân loại.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                                <h4 class="font-bold text-slate-900 text-sm">Hành động & Tâm lý</h4>
+                                <p class="text-xs text-slate-600 mt-1">Kịch tính, lôi cuốn và giàu chiều sâu cảm xúc nhân vật.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 order-1 lg:order-2">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80" alt="Rạp chiếu phim" onerror="this.src='https://placehold.co/900x600/1e293b/ffffff?text=Xem+Phim'" class="w-full h-64 sm:h-72 object-cover rounded-xl shadow-md">
+                    </div>
+                </div>
+
+                <!-- Điều hướng cuối trang -->
+                <div class="pt-6 flex flex-wrap justify-between items-center gap-4">
+                    <button onclick="navigateTo('school')" class="inline-flex items-center px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Quay lại: Trường THPT
+                    </button>
+                    <button onclick="navigateTo('sports')" class="group inline-flex items-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm shadow-md transition-all duration-200">
+                        Tiếp theo: Đam mê thể thao
+                        <i class="fa-solid fa-arrow-right ml-2.5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 4: THỂ THAO (ĐÁ BÓNG & NHỮNG LỢI ÍCH)
+        ================================================================ -->
+        <section id="page-sports" class="page-section">
+            <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white py-14 md:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Sức khỏe & Tinh thần đồng đội
+                    </span>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold">Thể thao: Đá bóng và những lợi ích</h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl text-base sm:text-lg leading-relaxed">
+                        Bóng đá là môn thể thao vua mà mình yêu thích nhất. Mỗi trận đấu trên sân cỏ đều mang lại nguồn năng lượng tích cực và sự gắn kết tuyệt vời.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Giới thiệu niềm đam mê bóng đá -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="lg:col-span-6">
+                        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1000&q=80" alt="Sân bóng đá" onerror="this.src='https://placehold.co/1000x650/1e293b/ffffff?text=Dam+Me+Bong+Da'" class="w-full h-72 sm:h-80 object-cover rounded-xl shadow-md">
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Niềm vui trên sân cỏ mỗi tuần</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Là một sinh viên ngành Công nghệ thông tin thường xuyên phải ngồi làm việc trước màn hình máy tính, việc duy trì thói quen chơi thể thao đối với mình vô cùng quan trọng. Mỗi tuần, mình đều sắp xếp thời gian ra sân đá bóng cùng bạn bè đại học và hội bạn cấp 3.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Cảm giác chạy hết mình trên sân, phối hợp nhịp nhàng cùng đồng đội và vỡ òa sau mỗi bàn thắng giúp mọi áp lực học tập dường như tan biến hoàn toàn.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4 Lợi ích tuyệt vời của bóng đá -->
+                <div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-6">Những lợi ích thiết thực mà bóng đá mang lại</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Nâng cao thể lực</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Tăng cường sức bền tim mạch, sự dẻo dai và cải thiện sức khỏe toàn diện cho cơ thể.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Tinh thần đồng đội</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Rèn luyện kỹ năng giao tiếp, sự thấu hiểu và phối hợp ăn ý – kỹ năng rất hữu ích khi làm việc nhóm trong ngành IT.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Phản xạ nhanh nhạy</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Giúp đầu óc tỉnh táo, tăng khả năng quan sát tình huống và đưa ra quyết định chính xác trong tích tắc.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-4">
+                                <i class="fa-solid fa-face-smile-beam"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Giải tỏa căng thẳng</h4>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Kích thích sản sinh endorphin giúp tinh thần luôn lạc quan, vui vẻ và ngủ ngon giấc hơn.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Điều hướng cuối trang -->
+                <div class="pt-6 flex flex-wrap justify-between items-center gap-4">
+                    <button onclick="navigateTo('hobbies')" class="inline-flex items-center px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Quay lại: Sở thích
+                    </button>
+                    <button onclick="navigateTo('hometown')" class="group inline-flex items-center px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm shadow-md transition-all duration-200">
+                        Tiếp theo: Quê hương Kiến An
+                        <i class="fa-solid fa-arrow-right ml-2.5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 5: QUÊ HƯƠNG (KIẾN AN, HẢI PHÒNG)
+        ================================================================ -->
+        <section id="page-hometown" class="page-section">
+            <div class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white py-14 md:py-20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                        Thành phố Hoa Phượng Đỏ
+                    </span>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold">Quê hương: Kiến An, Hải Phòng</h1>
+                    <p class="text-slate-300 mt-4 max-w-2xl text-base sm:text-lg leading-relaxed">
+                        Mảnh đất thân thương mang vẻ đẹp giao hòa giữa núi đồi xanh mát, hồ nước yên bình và nhịp sống hiền hòa của người dân đất Cảng.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Giới thiệu về Kiến An -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80">
+                    <div class="max-w-3xl space-y-4">
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Tự hào người con Kiến An</h2>
+                        <p class="text-slate-600 leading-relaxed">
+                            Nằm ở phía Tây Nam của thành phố Hải Phòng, <strong>Kiến An</strong> không ồn ào náo nhiệt như khu vực trung tâm mà mang một nét duyên dáng rất riêng với những rặng thông xanh rì, những ngọn đồi lộng gió và dòng sông Lạch Tray uốn lượn. Đây cũng chính là nơi đặt trụ sở của <strong>Trường Đại học Hải Phòng</strong> – ngôi trường mình đang theo học mỗi ngày.
+                        </p>
+                    </div>
+
+                    <!-- 3 Địa điểm nổi bật tại Kiến An -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                        <!-- Địa điểm 1: Đồi Thiên Văn -->
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Đồi Thiên Văn Kiến An" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Doi+Thien+Van'" class="w-full h-48 object-cover">
+                            <div class="p-5 flex-grow">
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-md">Biểu tượng xanh</span>
+                                <h3 class="font-display font-bold text-lg text-slate-900 mt-2">Đồi Thiên Văn</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                    Được ví như "Đà Lạt thu nhỏ" giữa lòng Hải Phòng với rừng thông bạt ngàn, không khí trong lành và trạm khí tượng thủy văn lâu đời từ thời Pháp thuộc.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Địa điểm 2: Hồ Hạnh Phúc -->
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Hồ Hạnh Phúc Kiến An" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Ho+Hanh+Phuc'" class="w-full h-48 object-cover">
+                            <div class="p-5 flex-grow">
+                                <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-md">Không gian cộng đồng</span>
+                                <h3 class="font-display font-bold text-lg text-slate-900 mt-2">Hồ Hạnh Phúc</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                    Điểm hẹn quen thuộc của người dân Kiến An mỗi buổi sáng sớm và chiều tà, nơi mặt hồ phẳng lặng phản chiếu ánh hoàng hôn tuyệt đẹp.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Địa điểm 3: Bến Phà Khuể & Sông Văn Úc -->
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Bến Phà Khuể Hải Phòng" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Ben+Pha+Khue'" class="w-full h-48 object-cover">
+                            <div class="p-5 flex-grow">
+                                <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-md">Nét đẹp bình dị</span>
+                                <h3 class="font-display font-bold text-lg text-slate-900 mt-2">Bến Phà Khuể & Vùng ven</h3>
+                                <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                    Nơi lưu giữ nét mộc mạc của vùng sông nước ngoại thành Hải Phòng, gợi nhớ bao ký ức tuổi thơ êm đềm và sự hiếu khách của người dân quê hương.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Điều hướng cuối trang -->
+                <div class="pt-6 flex flex-wrap justify-between items-center gap-4">
+                    <button onclick="navigateTo('sports')" class="inline-flex items-center px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition-colors">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Quay lại: Thể thao
+                    </button>
+                    <button onclick="navigateTo('home')" class="group inline-flex items-center px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md transition-all duration-200">
+                        <i class="fa-solid fa-house mr-2"></i> Về trang chủ Giới thiệu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Thông tin bản quyền -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-amber-500 flex items-center justify-center text-white font-display font-bold text-sm">
+                        MM
+                    </div>
+                    <div>
+                        <p class="text-white font-semibold text-sm">Nguyễn Mạnh Minh</p>
+                        <p class="text-xs text-slate-400">Sinh viên Khoa CNTT – Trường Đại học Hải Phòng</p>
+                    </div>
+                </div>
+
+                <!-- Liên kết nhanh -->
+                <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm">
+                    <button onclick="navigateTo('home')" class="hover:text-white transition-colors">Giới thiệu</button>
+                    <span class="text-slate-700">•</span>
+                    <button onclick="navigateTo('school')" class="hover:text-white transition-colors">THPT Đồng Hòa</button>
+                    <span class="text-slate-700">•</span>
+                    <button onclick="navigateTo('hobbies')" class="hover:text-white transition-colors">Sở thích</button>
+                    <span class="text-slate-700">•</span>
+                    <button onclick="navigateTo('sports')" class="hover:text-white transition-colors">Thể thao</button>
+                    <span class="text-slate-700">•</span>
+                    <button onclick="navigateTo('hometown')" class="hover:text-white transition-colors">Quê hương</button>
+                </div>
+
+                <!-- Email liên hệ & Sao chép -->
+                <div class="flex items-center space-x-2">
+                    <a href="mailto:manhminh0111@gmail.com" class="inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors">
+                        <i class="fa-solid fa-envelope text-amber-400 mr-2"></i>
+                        manhminh0111@gmail.com
+                    </a>
+                    <button onclick="copyEmail()" title="Sao chép email" class="p-2 rounded-xl bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white transition-colors">
+                        <i class="fa-regular fa-copy text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 mt-8 pt-6 text-center text-xs text-slate-500">
+                © 2026 Nguyễn Mạnh Minh. Thiết kế & phát triển với đam mê công nghệ tại Kiến An, Hải Phòng.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hộp thông báo Toast (thay thế alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center space-x-2.5 text-sm">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Đã sao chép địa chỉ email!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ĐIỀU HƯỚNG & TƯƠNG TÁC ==================== -->
+    <script>
+        /**
+         * Chuyển đổi giữa 5 trang nội dung mượt mà và cập nhật trạng thái nút điều hướng
+         * @param {string} pageId - ID của trang cần hiển thị ('home', 'school', 'hobbies', 'sports', 'hometown')
+         */
+        function navigateTo(pageId) {
+            // Ẩn tất cả các trang
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Hiển thị trang được chọn
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Cập nhật trạng thái nút điều hướng trên Desktop
+            const desktopBtns = document.querySelectorAll('.nav-btn');
+            desktopBtns.forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-white bg-blue-600 shadow-sm';
+                } else {
+                    btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800';
+                }
+            });
+
+            // Cập nhật trạng thái nút điều hướng trên Mobile
+            const mobileBtns = document.querySelectorAll('.mobile-nav-btn');
+            mobileBtns.forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-white bg-blue-600 flex items-center';
+                } else {
+                    btn.className = 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white flex items-center';
+                }
+            });
+
+            // Cuộn mượt lên đầu trang
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Bật/tắt menu trên thiết bị di động
+         */
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('mobile-menu-icon');
+            const isHidden = mobileMenu.classList.contains('hidden');
+
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        /**
+         * Sao chép email vào clipboard và hiển thị thông báo Toast
+         */
+        function copyEmail() {
+            const email = 'manhminh0111@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép: ' + email);
+            } catch (err) {
+                showToast('Email: ' + email);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Hiển thị thông báo góc dưới màn hình
+         */
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
